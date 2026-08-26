@@ -13,6 +13,10 @@ Write an agent or skill body once, describe it once in the catalog registry,
 and `asi` handles the per-tool frontmatter, file naming, and directory
 layout differences for you.
 
+It also does a second, related job: `asi gateway` points those same tools at a
+local LLM gateway, so the tool that reads your catalog and the endpoint it talks
+to are configured from one place. See [Gateway wiring](#gateway-wiring).
+
 ## Why
 
 Every AI coding tool has invented its own format for "here's a reusable
@@ -118,6 +122,43 @@ asi sync --targets claude
 ```
 
 Run `asi config show` at any time to see every resolved setting.
+
+## Gateway wiring
+
+Separately from catalog packaging, `asi gateway` configures where your AI coding
+tools send their API traffic — useful when you run a local gateway or proxy in
+front of Anthropic, OpenAI, or self-hosted models.
+
+```bash
+asi gateway on      --targets claude    # route one tool through the gateway
+asi gateway status                      # inspect current wiring
+asi gateway refresh --targets claude    # refresh the cached model list
+asi gateway off     --targets claude    # revert
+```
+
+Targets are `claude`, `codex`, `antigravity`, and `copilot`; omit `--targets` to
+apply to all of them. Each target has its own wiring — environment variables,
+settings files, and for Claude Code a `SessionStart` hook that keeps the model
+picker populated — and `asi` knows the differences.
+
+The default gateway URL is `http://127.0.0.1:1235`. Override it with
+`--gateway-url` to reach a gateway on another port or host.
+
+OAuth tokens and provider API keys are never inspected or modified; `off`
+removes only the endpoint overrides `on` added.
+
+### Companion project: llm-proxy
+
+[**llm-proxy**](https://github.com/CoryPolicht/llm-proxy) is a gateway built to
+sit on the other end of `asi gateway`. It fronts Claude Code and
+OpenAI-compatible clients, routing each request to Anthropic, Google Gemini, or
+local backends (LM Studio, llama.cpp, vLLM, Ollama) through a rules engine, and
+translating between the OpenAI and Anthropic wire formats. Its default port is
+`1235` — the same one `asi gateway` targets by default.
+
+The two tools are developed together but neither depends on the other: `asi
+gateway` works with any gateway that speaks these APIs, and llm-proxy documents
+a manual equivalent for every wiring step `asi` performs.
 
 ## Status
 

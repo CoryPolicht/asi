@@ -26,5 +26,12 @@
   "projectDomains": [
    "General"
   ]
+ },
+ {
+  "id": "asi-usage",
+  "description": "Use the asi CLI: install/uninstall/sync/validate, catalog resolution, native `asi run` actions, machine-local model overrides, daemon/watch/schedule, and the render pipeline.",
+  "projectDomains": [
+   "General"
+  ]
  }
 ]
