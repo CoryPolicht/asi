@@ -1,0 +1,75 @@
+[
+ {
+  "id": "code-reviewer",
+  "displayName": "Code Reviewer",
+  "description": "Line-level code review specialist for correctness, security, performance, and maintainability. Distinct from architecture-reviewer (structural).",
+  "category": "04-quality-security",
+  "projectDomains": [
+   "General"
+  ],
+  "skills": [
+   "code-review",
+   "verify",
+   "security-review"
+  ],
+  "toolMappings": {
+   "claudeTools": "Read, Write, Edit, Bash, Glob, Grep",
+   "copilotTools": [
+    "read/readFile",
+    "search/codebase",
+    "search/textSearch",
+    "edit/editFiles",
+    "execute/runInTerminal",
+    "todo"
+   ]
+  }
+ },
+ {
+  "id": "architecture-reviewer",
+  "displayName": "Architecture Reviewer",
+  "description": "Architecture and design review specialist for interfaces, boundaries, SOLID, and clean architecture compliance.",
+  "category": "04-quality-security",
+  "projectDomains": [
+   "General"
+  ],
+  "skills": [
+   "security-review"
+  ],
+  "toolMappings": {
+   "claudeTools": "Read, Glob, Grep",
+   "copilotTools": [
+    "read/readFile",
+    "search/codebase",
+    "search/textSearch",
+    "todo"
+   ]
+  }
+ },
+ {
+  "id": "python-pro",
+  "displayName": "Python Pro",
+  "description": "Senior Python developer specializing in idiomatic, type-safe, and performant code across web, data science, and automation.",
+  "category": "02-language-specialists",
+  "projectDomains": [
+   "General"
+  ],
+  "skills": [
+   "verify"
+  ],
+  "modelHints": {
+   "claude": "sonnet",
+   "openai": "gpt-5",
+   "gemini": "gemini-2.5-pro"
+  },
+  "toolMappings": {
+   "claudeTools": "Read, Write, Edit, Bash, Glob, Grep",
+   "copilotTools": [
+    "read/readFile",
+    "search/codebase",
+    "edit/editFiles",
+    "execute/runInTerminal",
+    "todo"
+   ]
+  }
+ }
+]

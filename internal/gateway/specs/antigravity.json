@@ -1,0 +1,16 @@
+{
+  "id": "antigravity",
+  "display_name": "Antigravity",
+  "aliases": ["gemini", "google", "gemini-cli"],
+  "probe": { "path": "/admin/health" },
+  "env": {
+    "set": [
+      { "name": "ANTIGRAVITY_BASE_URL", "value": "{gateway_base}" },
+      { "name": "CLOUD_CODE_URL", "value": "{gateway_base}" }
+    ]
+  },
+  "status_heading": "User environment:",
+  "status_note": "Credentials: client-owned (not inspected or modified)",
+  "enabled_message": "Antigravity gateway mode enabled. OAuth credentials and API keys were not changed.",
+  "disabled_message": "Antigravity gateway mode disabled. OAuth credentials and API keys were not changed."
+}

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "code-review",
+  "description": "Review the current diff for correctness bugs and reuse/simplification/efficiency cleanups at the given effort level (low/medium: fewer, high-confidence findings; high/max: broader coverage, may include uncertain findings).",
+  "projectDomains": [
+   "General"
+  ]
+ },
+ {
+  "id": "verify",
+  "description": "Verify that a code change actually does what it's supposed to by running the app and observing behavior.",
+  "projectDomains": [
+   "General"
+  ]
+ },
+ {
+  "id": "security-review",
+  "description": "Comprehensive security review of code, configurations, and deployments to identify vulnerabilities and compliance gaps.",
+  "projectDomains": [
+   "General"
+  ]
+ },
+ {
+  "id": "simplify",
+  "description": "Review the changed code for reuse, simplification, efficiency, and altitude cleanups, then apply the fixes. Quality only — it does not hunt for bugs.",
+  "projectDomains": [
+   "General"
+  ]
+ }
+]

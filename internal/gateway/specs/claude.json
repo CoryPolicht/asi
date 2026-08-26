@@ -1,0 +1,37 @@
+{
+  "id": "claude",
+  "display_name": "Claude",
+  "aliases": ["anthropic", "claude-code"],
+  "probe": { "path": "/v1/models" },
+  "env": {
+    "set": [
+      { "name": "ANTHROPIC_BASE_URL", "value": "{gateway_base}" },
+      { "name": "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY", "value": "1" }
+    ],
+    "scrub": ["ANTHROPIC_AUTH_TOKEN"],
+    "headers_var": "ANTHROPIC_CUSTOM_HEADERS"
+  },
+  "settings": {
+    "path": "~/.claude/settings.json",
+    "label": "settings.json",
+    "env_key": "env"
+  },
+  "hook": {
+    "path": "~/.claude/settings.json",
+    "event": "SessionStart",
+    "timeout": 10,
+    "legacy_markers": ["refresh-gateway-cache."]
+  },
+  "cache": {
+    "path": "~/.claude/cache/gateway-models.json",
+    "source": "/admin/model-cache",
+    "label": "gateway cache",
+    "send_profile_headers": true,
+    "transform": "claude_1m_suffix"
+  },
+  "status_files": [
+    { "label": "OAuth credentials present", "path": "~/.claude/.credentials.json" }
+  ],
+  "enabled_message": "Claude gateway mode enabled. OAuth credentials were not changed.",
+  "disabled_message": "Claude gateway mode disabled. OAuth credentials were not changed."
+}

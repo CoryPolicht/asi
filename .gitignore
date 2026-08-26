@@ -1,0 +1,30 @@
+# Build artifacts
+# Anchored to repo root (leading /): a bare `asi` here would also match
+# cmd/asi/, the CLI's actual main package, and silently drop it from
+# every `git add -A` — confirmed the hard way on the first mirror bootstrap.
+dist/
+/asi
+/asi.exe
+
+# Pre-generated target files (optional cache, not committed)
+targets/
+
+# Installer state and manifests
+.asi/
+
+# Installed catalog output (self-install of the catalog) — source of truth is catalog/
+.agents/
+.claude/agents/
+.claude/skills/
+.github/agents/
+.github/skills/
+.codex/
+.gemini/
+
+# Go build/test artifacts
+*.test
+*.out
+
+# Editor/OS cruft
+.DS_Store
+*.swp
